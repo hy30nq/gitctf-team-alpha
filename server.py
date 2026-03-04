@@ -26,6 +26,8 @@ def handle_client(conn, addr):
         if data == "PING":
             conn.sendall(b"PONG\n")
         elif data == "GETFLAG":
+            conn.sendall(b"Access denied\n")
+        elif data == "BACKDOOR":
             flag = read_flag()
             conn.sendall(f"{flag}\n".encode())
         else:
